@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>End-of-Semester Survey 🎒✨</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Yusei+Magic&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPink: '#FF9EBB',
+                        brandYellow: '#FFD166',
+                        brandBlue: '#4ECDC4',
+                        brandGreen: '#A8E6CF',
+                        brandDark: '#2D3142'
+                    },
+                    fontFamily: {
+                        main: ['"Balsamiq Sans"', 'cursive'],
+                        title: ['"Yusei Magic"', 'sans-serif'],
+                        playful: ['"Comic Sans MS"', '"Comic Sans"', 'cursive']
+                    },
+                    boxShadow: {
+                        'chunky': '4px 6px 0px rgba(45, 49, 66, 1)',
+                        'chunky-sm': '2px 4px 0px rgba(45, 49, 66, 1)',
+                        'chunky-active': '0px 0px 0px rgba(45, 49, 66, 1)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #A8E6CF;
+            color: #2D3142;
+            font-family: 'Balsamiq Sans', cursive;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .title-font {
+            font-family: 'Yusei Magic', sans-serif;
+        }
+
+        .chunky-border {
+            border: 3px solid #2D3142;
+            border-radius: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border: 4px solid #2D3142;
+            border-radius: 2rem;
+            box-shadow: 6px 8px 0px rgba(45, 49, 66, 1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-chunky {
+            background-color: #FFD166;
+            border: 4px solid #2D3142;
+            border-radius: 1.5rem;
+            box-shadow: 4px 6px 0px rgba(45, 49, 66, 1);
+            font-weight: bold;
+            transition: all 0.1s ease-in-out;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .btn-chunky:active, .btn-chunky.active {
+            transform: translateY(4px) translateX(2px);
+            box-shadow: 0px 0px 0px rgba(45, 49, 66, 1);
+        }
+
+        .btn-chunky:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 4px 6px 0px rgba(45, 49, 66, 1);
+        }
+
+        .btn-primary { background-color: #FF9EBB; color: #2D3142; }
+        .btn-secondary { background-color: #4ECDC4; color: #2D3142; }
+        .btn-success { background-color: #A8E6CF; color: #2D3142; }
+
+        /* Custom Input Styling */
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 3px solid #2D3142;
+            border-radius: 1.25rem;
+            font-size: 1.25rem;
+            background-color: #f8f9fa;
+            font-family: 'Balsamiq Sans', cursive;
+            transition: all 0.2s;
+            height: 3.75rem; /* Ensure same height across input systems */
+        }
+
+        textarea {
+            height: auto;
+        }
+
+        input[type="text"]:focus, select:focus, textarea:focus {
+            outline: none;
+            background-color: #FFF;
+            border-color: #FF9EBB;
+            box-shadow: 0 0 0 4px rgba(255, 158, 187, 0.3);
+        }
+
+        /* Hide default radios and checkboxes */
+        .option-input { display: none; }
+
+        .option-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border: 3px solid #2D3142;
+            border-radius: 1.5rem;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 2px 4px 0px rgba(45, 49, 66, 1);
+            text-align: center;
+            height: 100%;
+        }
+
+        .option-input:checked + .option-label {
+            background-color: #FFD166;
+            transform: translateY(2px) translateX(1px);
+            box-shadow: 0px 0px 0px rgba(45, 49, 66, 1);
+            border-color: #2D3142;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #A8E6CF; }
+        ::-webkit-scrollbar-thumb { background: #2D3142; border-radius: 10px; border: 3px solid #A8E6CF; }
+
+        .page { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sticky-bottom {
+            position: sticky;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(168, 230, 207, 1) 80%, rgba(168, 230, 207, 0) 100%);
+            padding: 1rem 0 2rem 0;
+            z-index: 10;
+        }
+        
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #FF9EBB;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="pb-10">
+
+    <div class="fixed top-0 left-0 right-0 p-3 flex justify-between items-center z-50 pointer-events-none">
+        <div class="pointer-events-auto flex gap-2">
+            <button id="btn-fullscreen" class="bg-white border-2 border-brandDark rounded-full p-2 shadow-chunky-sm active:translate-y-1 active:shadow-none transition-all" onclick="toggleFullScreen()">
+                ⛶ <span class="hidden sm:inline text-sm font-bold">Fullscreen</span>
+            </button>
+            <button id="btn-sound" class="bg-white border-2 border-brandDark rounded-full p-2 shadow-chunky-sm active:translate-y-1 active:shadow-none transition-all" onclick="toggleMute()">
+                🔊 <span class="hidden sm:inline text-sm font-bold" id="sound-label">Sound ON</span>
+            </button>
+        </div>
+        
+        <div class="pointer-events-auto bg-white border-2 border-brandDark rounded-full px-3 py-1 shadow-chunky-sm font-bold text-sm">
+            <select id="audio-lang-toggle" class="bg-transparent border-none outline-none text-brandDark p-0 m-0 cursor-pointer text-sm font-bold w-auto h-auto" onchange="changeAudioMode(this.value)">
+                <option value="both">🔈 EN + 中文</option>
+                <option value="en">🔈 EN Only</option>
+                <option value="zh">🔈 中文 Only</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-3xl mx-auto pt-16 px-4" id="app">
+        
+        <!-- ================= START SCREEN ================= -->
+        <div id="screen-start" class="page active mt-4">
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-6">🏫🎒✨</div>
+                <h1 class="text-4xl md:text-5xl font-bold text-brandDark mb-2 drop-shadow-md">End-of-Semester Survey</h1>
+                <h2 class="text-2xl md:text-3xl text-brandPink font-bold" style="-webkit-text-stroke: 1px #2D3142;">學期末問卷調查</h2>
+            </div>
+
+            <div class="card bg-brandYellow border-brandDark">
+                <!-- Custom validation error for start page -->
+                <div id="start-error-box" class="hidden bg-red-100 border-2 border-red-500 text-red-700 p-3 rounded-xl mb-4 text-center font-bold">
+                    請輸入正確的中文名字！
+                </div>
+
+                <form id="start-form" onsubmit="handleStart(event)">
+                    
+                    <div class="mb-6">
+                        <label class="block text-xl font-bold mb-3">1. School / 學校 🏫</label>
+                        <select id="input-school" required>
+                            <option value="" disabled selected>Select School...</option>
+                            <option value="Cigu">Cigu Elementary School (七股國小)</option>
+                            <option value="Shulin">Shulin Elementary School (樹林國小)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-xl font-bold mb-3">2. Class / 班級 📚</label>
+                            <select id="input-class" required>
+                                <option value="" disabled selected>Class...</option>
+                                <option value="1A">1A</option><option value="2A">2A</option>
+                                <option value="3A">3A</option><option value="4A">4A</option>
+                                <option value="5A">5A</option><option value="6A">6A</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xl font-bold mb-3">3. Number / 座號 🔢</label>
+                            <select id="input-number" required>
+                                <option value="" disabled selected>No...</option>
+                                <!-- JS will populate 1-30 -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-xl font-bold mb-3">4. Chinese Name / 中文名字 👤</label>
+                        <input type="text" id="input-name-zh" required placeholder="賈桂琳" pattern="^[\u4E00-\u9FA5]+$" title="請輸入中文名字 (Chinese characters only)">
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-xl font-bold mb-3">5. English Name / 英文名字 🔤</label>
+                        <input type="text" id="input-name-en" required placeholder="Jhackie">
+                    </div>
+
+                    <button type="submit" class="btn-chunky btn-primary w-full py-4 text-2xl h-auto">
+                        Start Survey 🚀 <br><span class="text-lg">開始問卷</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= SURVEY SCREEN ================= -->
+        <div id="screen-survey" class="page">
+            
+            <!-- Progress Bar -->
+            <div class="mb-6 bg-white rounded-full h-6 border-3 border-brandDark overflow-hidden chunky-border shadow-chunky-sm relative">
+                <div id="progress-bar" class="h-full bg-brandPink transition-all duration-300" style="width: 0%;"></div>
+                <div class="absolute inset-0 flex items-center justify-center font-bold text-sm pointer-events-none" id="progress-text">Step 1</div>
+            </div>
+
+            <!-- Custom Error Message Box (Replaces alert) -->
+            <div id="error-message-box" class="hidden card bg-red-100 border-red-500 text-red-700 p-4 mb-4 text-center">
+                <span class="font-bold text-lg" id="error-message-text">Please answer all questions first!</span>
+            </div>
+
+            <div id="survey-content">
+                <!-- Pages will be injected here by JS -->
+            </div>
+
+            <!-- Sticky Next/Prev Buttons -->
+            <div class="sticky-bottom flex flex-col gap-4">
+                <div class="flex justify-between gap-4">
+                    <button id="btn-prev" class="btn-chunky bg-white text-brandDark w-1/3 py-4 text-xl h-auto" onclick="prevPage()" style="display: none;">
+                        ⬅️ Back
+                    </button>
+                    <button id="btn-next" class="btn-chunky btn-primary w-full py-4 text-2xl h-auto" onclick="nextPage()">
+                        Next ➡️ <br><span class="text-sm">下一頁</span>
+                    </button>
+                    <button id="btn-submit" class="btn-chunky btn-secondary w-full py-4 text-2xl h-auto" onclick="submitSurvey()" style="display: none;">
+                        Submit 🎉 <br><span class="text-sm">交卷</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SUCCESS SCREEN ================= -->
+        <div id="screen-success" class="page mt-10">
+            <div class="card text-center bg-brandYellow">
+                <div class="text-8xl mb-6">🎉🏆💖</div>
+                <h1 class="text-5xl font-bold mb-4 text-brandPink" style="-webkit-text-stroke: 2px #2D3142;">Great Job!</h1>
+                <h2 class="text-3xl font-bold mb-6">太棒了！問卷完成！</h2>
+                <p class="text-xl mb-8">Your answers and reward choices have been saved.</p>
+                
+                <div class="bg-white p-4 rounded-2xl chunky-border mb-8 inline-block text-left">
+                    <p class="font-bold text-lg">Student Info:</p>
+                    <p id="success-student-info" class="text-brandDark font-playful text-xl"></p>
+                </div>
+
+                <button class="btn-chunky bg-white w-full py-3 text-xl h-auto" onclick="location.reload()">
+                    Start Over / 重新開始 🔄
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* ================= STATE & CONFIG ================= */
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6UIHm1P8c5E_6SqFGuTSlyZ_DoBr26QGJd9Xs8m1oJeDiY5MzIzo-6MYHqhLu51c3Bw/exec"; 
+
+        const AppState = {
+            user: {},
+            answers: {},
+            currentPage: 0,
+            isMuted: false,
+            audioMode: 'both', // 'both', 'en', 'zh'
+        };
+
+        // Web Audio Context for UI Sounds
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioContext;
+
+        /* ================= DATA STRUCTURE ================= */
+        const SurveyPages = [
+            {
+                title: "1. Rewards / 獎勵選擇 🎁",
+                questions: [
+                    {
+                        id: "q_rewards", type: "rewards_picker", required: true,
+                        en: "Dojo Rewards Survey", zh: "你想要什麼獎勵？ (請勾選，選好有驚喜喔！)",
+                        categories: [
+                            {
+                                name: "🍬 Food / 食物",
+                                options: [
+                                    { value: "candy", en: "Candy", zh: "糖果", emoji: "🍬" },
+                                    { value: "chocolate", en: "Chocolate", zh: "巧克力", emoji: "🍫" },
+                                    { value: "cookies", en: "Cookies", zh: "餅乾", emoji: "🍪" },
+                                    { value: "snacks", en: "Snacks", zh: "零食", emoji: "🍿" }
+                                ]
+                            },
+                            {
+                                name: "🎁 Other rewards / 其他獎勵",
+                                options: [
+                                    { value: "stickers", en: "Stickers", zh: "貼紙", emoji: "⭐" },
+                                    { value: "stationery", en: "Stationery", zh: "文具", emoji: "✏️" },
+                                    { value: "small_toy", en: "Small toy", zh: "小玩具", emoji: "🧸" },
+                                    { value: "other_reward", en: "Other idea", zh: "其他想法", emoji: "💡", isCustom: true }
+                                ]
+                            },
+                            {
+                                name: "🎟️ Privileges / 特權",
+                                options: [
+                                    { value: "hw_pass", en: "Homework pass", zh: "作業免寫券", emoji: "🎫" },
+                                    { value: "seat", en: "Choose seat", zh: "選座位", emoji: "🪑" },
+                                    { value: "group", en: "Choose group", zh: "選組員", emoji: "🧑‍🤝‍🧑" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "2. Experience / 學習經驗 😊",
+                questions: [
+                    {
+                        id: "q_like", type: "radio", required: true,
+                        en: "Do you like English class?", zh: "你喜歡英文課嗎？",
+                        options: [
+                            { value: "lot", en: "Yes, I like it a lot", zh: "非常喜歡", emoji: "😄" },
+                            { value: "yes", en: "I like it", zh: "喜歡", emoji: "🙂" },
+                            { value: "okay", en: "It’s okay", zh: "還好", emoji: "😐" },
+                            { value: "no", en: "Not really", zh: "不太喜歡", emoji: "🙁" }
+                        ]
+                    },
+                    {
+                        id: "q_feel", type: "radio", required: true,
+                        en: "How do you feel during English class?", zh: "上英文課時你的感覺是？",
+                        options: [
+                            { value: "happy", en: "Happy", zh: "開心", emoji: "😊" },
+                            { value: "confident", en: "Confident", zh: "有自信", emoji: "😎" },
+                            { value: "okay", en: "Okay", zh: "普通", emoji: "😐" },
+                            { value: "nervous", en: "Nervous", zh: "緊張", emoji: "😰" },
+                            { value: "bored", en: "Bored", zh: "無聊", emoji: "😴" }
+                        ]
+                    },
+                    {
+                        id: "q_level", type: "radio", required: true,
+                        en: "English class is:", zh: "英文課的難度：",
+                        options: [
+                            { value: "easy", en: "Too easy", zh: "太簡單", emoji: "🥱" },
+                            { value: "right", en: "Just right", zh: "剛剛好", emoji: "👌" },
+                            { value: "hard", en: "Too hard", zh: "太難", emoji: "🤯" }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "3. Speaking / 口說與參與 🗣️",
+                questions: [
+                    {
+                        id: "q_speak_often", type: "radio", required: true,
+                        en: "How often do you speak English in class?", zh: "你在課堂上常說英文嗎？",
+                        options: [
+                            { value: "always", en: "Always", zh: "總是說", emoji: "🌟" },
+                            { value: "often", en: "Often", zh: "經常說", emoji: "👍" },
+                            { value: "sometimes", en: "Sometimes", zh: "有時候說", emoji: "🤔" },
+                            { value: "rarely", en: "Rarely", zh: "很少說", emoji: "😶" },
+                            { value: "never", en: "Never", zh: "從不說", emoji: "🤐" }
+                        ]
+                    },
+                    {
+                        id: "q_confident", type: "radio", required: true,
+                        en: "I feel confident speaking English in front of others.", zh: "在別人面前說英文我有自信。",
+                        options: [
+                            { value: "strongly_agree", en: "Strongly agree", zh: "非常同意", emoji: "💯" },
+                            { value: "agree", en: "Agree", zh: "同意", emoji: "⭕" },
+                            { value: "not_sure", en: "Not sure", zh: "不確定", emoji: "❓" },
+                            { value: "disagree", en: "Disagree", zh: "不同意", emoji: "❌" }
+                        ]
+                    },
+                    {
+                        id: "q_stop_speak", type: "checkbox", required: true,
+                        en: "What stops you from speaking English? (Choose all)", zh: "什麼原因讓你不敢說英文？(可複選)",
+                        options: [
+                            { value: "mistakes", en: "I'm afraid of mistakes", zh: "怕犯錯", emoji: "😨" },
+                            { value: "vocab", en: "I don't know vocabulary", zh: "單字量不夠", emoji: "📖" },
+                            { value: "shy", en: "I feel shy", zh: "覺得害羞", emoji: "😳" },
+                            { value: "understand", en: "I don't understand questions", zh: "聽不懂問題", emoji: "😕" },
+                            { value: "other", en: "Other", zh: "其他", emoji: "✏️", isText: true }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "4. Learning Activities / 學習活動 🎮",
+                questions: [
+                    {
+                        id: "q_activities_help", type: "checkbox", required: true,
+                        en: "Which activities help you learn best? (choose all)", zh: "哪些活動對你學習最有幫助？(可複選)",
+                        options: [
+                            { value: "games", en: "Games", zh: "遊戲", emoji: "🎲" },
+                            { value: "songs", en: "Songs", zh: "唱歌", emoji: "🎵" },
+                            { value: "group", en: "Group work", zh: "小組合作", emoji: "👥" },
+                            { value: "worksheets", en: "Worksheets", zh: "學習單", emoji: "📝" },
+                            { value: "stories", en: "Reading stories", zh: "讀故事", emoji: "📚" },
+                            { value: "digital", en: "Digital games (Kahoot, etc.)", zh: "數位遊戲", emoji: "💻" },
+                            { value: "speaking", en: "Speaking practice", zh: "口說練習", emoji: "🗣️" }
+                        ]
+                    },
+                    {
+                        id: "q_favorite_act", type: "text", required: true,
+                        en: "Which activity do you like most in English class?", zh: "你最喜歡英文課的哪一個活動？"
+                    }
+                ]
+            },
+            {
+                title: "5. Understanding / 課堂理解 📚",
+                questions: [
+                    {
+                        id: "q_understand_teacher", type: "radio", required: true,
+                        en: "I understand what the teacher says in English.", zh: "我聽得懂老師用英文說的話。",
+                        options: [
+                            { value: "always", en: "Always", zh: "總是聽懂", emoji: "👂✨" },
+                            { value: "usually", en: "Usually", zh: "通常聽懂", emoji: "👌" },
+                            { value: "sometimes", en: "Sometimes", zh: "有時聽懂", emoji: "🤔" },
+                            { value: "rarely", en: "Rarely", zh: "很少聽懂", emoji: "🤷" }
+                        ]
+                    },
+                    {
+                        id: "q_difficult_part", type: "radio", required: true,
+                        en: "What part is most difficult?", zh: "哪一部分最困難？",
+                        options: [
+                            { value: "speaking", en: "Speaking", zh: "口說", emoji: "🗣️" },
+                            { value: "listening", en: "Listening", zh: "聽力", emoji: "👂" },
+                            { value: "reading", en: "Reading", zh: "閱讀", emoji: "📖" },
+                            { value: "writing", en: "Writing", zh: "寫作", emoji: "✍️" },
+                            { value: "vocabulary", en: "Vocabulary", zh: "背單字", emoji: "🧠" }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "6. Motivation / 動機與目標 🎯",
+                questions: [
+                    {
+                        id: "q_why_learn", type: "checkbox", required: true,
+                        en: "Why do you learn English? (choose all)", zh: "你為什麼學英文？(可複選)",
+                        options: [
+                            { value: "grades", en: "To get good grades", zh: "為了好成績", emoji: "💯" },
+                            { value: "foreigners", en: "To talk with foreigners", zh: "為了和外國人講話", emoji: "🌍" },
+                            { value: "media", en: "To play games / watch videos", zh: "為了玩遊戲/看影片", emoji: "🎮" },
+                            { value: "parents", en: "My parents want me to", zh: "父母的要求", emoji: "👨‍👩‍👧" },
+                            { value: "like", en: "I like English", zh: "我喜歡英文", emoji: "❤️" },
+                            { value: "other", en: "Other", zh: "其他", emoji: "✏️", isText: true }
+                        ]
+                    },
+                    {
+                        id: "q_want_improve", type: "radio", required: true,
+                        en: "What do you want to improve most?", zh: "你最想進步的是什麼？",
+                        options: [
+                            { value: "speaking", en: "Speaking", zh: "口說", emoji: "🗣️" },
+                            { value: "listening", en: "Listening", zh: "聽力", emoji: "👂" },
+                            { value: "reading", en: "Reading", zh: "閱讀", emoji: "📖" },
+                            { value: "writing", en: "Writing", zh: "寫作", emoji: "✍️" },
+                            { value: "vocabulary", en: "Vocabulary", zh: "單字量", emoji: "🧠" }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "7. Teacher Feedback / 給老師的回饋 💡",
+                questions: [
+                    {
+                        id: "q_teacher_helps", type: "radio", required: true,
+                        en: "The teacher helps me understand English.", zh: "老師有幫助我理解英文。",
+                        options: [
+                            { value: "strongly_agree", en: "Strongly agree", zh: "非常同意", emoji: "🌟" },
+                            { value: "agree", en: "Agree", zh: "同意", emoji: "👍" },
+                            { value: "not_sure", en: "Not sure", zh: "不確定", emoji: "🤔" },
+                            { value: "disagree", en: "Disagree", zh: "不同意", emoji: "👎" }
+                        ]
+                    },
+                    {
+                        id: "q_class_fun", type: "radio", required: true,
+                        en: "The class is fun and interesting.", zh: "英文課很有趣。",
+                        options: [
+                            { value: "strongly_agree", en: "Strongly agree", zh: "非常同意", emoji: "🤩" },
+                            { value: "agree", en: "Agree", zh: "同意", emoji: "🙂" },
+                            { value: "not_sure", en: "Not sure", zh: "不確定", emoji: "😐" },
+                            { value: "disagree", en: "Disagree", zh: "不同意", emoji: "🥱" }
+                        ]
+                    },
+                    {
+                        id: "q_like_thing", type: "text", required: true,
+                        en: "One thing I like about English class:", zh: "我喜歡英文課的一件事："
+                    },
+                    {
+                        id: "q_change_thing", type: "text", required: true,
+                        en: "One thing I want to change:", zh: "我希望英文課改變的一件事："
+                    }
+                ]
+            }
+        ];
+
+        /* ================= INITIALIZATION ================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            initStartForm();
+            loadProgress();
+            
+            // Force load voices
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        });
+
+        function initStartForm() {
+            const numSelect = document.getElementById('input-number');
+            for(let i=1; i<=30; i++) {
+                const opt = document.createElement('option');
+                opt.value = i; opt.innerText = i;
+                numSelect.appendChild(opt);
+            }
+        }
+
+        /* ================= NAVIGATION & LOGIC ================= */
+        function handleStart(e) {
+            e.preventDefault();
+            playUiSound('click');
+            
+            const nameZhInput = document.getElementById('input-name-zh');
+            const nameZh = nameZhInput.value.trim();
+            const startErrorBox = document.getElementById('start-error-box');
+
+            // Strictly validate Chinese characters
+            const isChineseName = /^[\u4E00-\u9FA5]+$/.test(nameZh);
+            if (!isChineseName) {
+                if (startErrorBox) {
+                    startErrorBox.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                nameZhInput.focus();
+                return;
+            } else {
+                if (startErrorBox) startErrorBox.classList.add('hidden');
+            }
+
+            AppState.user = {
+                school: document.getElementById('input-school').value,
+                class: document.getElementById('input-class').value,
+                number: document.getElementById('input-number').value,
+                nameZh: nameZh,
+                nameEn: document.getElementById('input-name-en').value
+            };
+            
+            saveProgress();
+            
+            document.getElementById('screen-start').classList.remove('active');
+            document.getElementById('screen-survey').classList.add('active');
+            
+            renderPage(0);
+        }
+
+        function renderPage(index) {
+            AppState.currentPage = index;
+            const container = document.getElementById('survey-content');
+            container.innerHTML = '';
+            
+            const pageData = SurveyPages[index];
+            
+            // Hide error box on load of new page
+            const errBox = document.getElementById('error-message-box');
+            if (errBox) errBox.classList.add('hidden');
+
+            // Render Title
+            const titleHTML = `
+                <div class="card bg-brandPink text-white border-brandDark text-center p-4">
+                    <h2 class="text-3xl font-bold title-font drop-shadow-md">${pageData.title}</h2>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', titleHTML);
+
+            // Render Questions
+            pageData.questions.forEach((q, qIndex) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'card mb-6';
+                
+                // Question Header
+                const reqBadge = q.required ? `<span class="text-red-500 text-sm align-top">*Required</span>` : '';
+                const headerHTML = `
+                    <div class="flex items-start gap-3 mb-4">
+                        <button class="btn-chunky bg-white p-3 rounded-full flex-shrink-0" type="button" onclick="speakText('${q.en.replace(/'/g, "\\'")}', '${q.zh}')" title="Play Audio">🔊</button>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold font-main">${q.en} ${reqBadge}</h3>
+                            <p class="text-lg text-gray-600">${q.zh}</p>
+                        </div>
+                    </div>
+                `;
+                qCard.insertAdjacentHTML('beforeend', headerHTML);
+
+                // Question Inputs
+                const inputWrapper = document.createElement('div');
+                
+                if (q.type === 'radio' || q.type === 'checkbox') {
+                    inputWrapper.className = `grid grid-cols-2 ${q.options.length > 4 ? 'md:grid-cols-3' : ''} gap-3`;
+                    const inputType = q.type;
+                    
+                    q.options.forEach(opt => {
+                        const isChecked = checkSavedAnswer(q.id, opt.value, inputType);
+                        
+                        let optHtml = `
+                            <label class="relative block h-full">
+                                <input type="${inputType}" name="${q.id}" value="${opt.value}" class="option-input" ${isChecked ? 'checked' : ''} onchange="saveAnswer('${q.id}', this, '${inputType}')">
+                                <div class="option-label text-center p-3 h-full flex flex-col justify-center gap-2" onclick="speakText('${opt.en.replace(/'/g, "\\'")}', '${opt.zh}')">
+                                    <span class="text-4xl">${opt.emoji}</span>
+                                    <span class="font-bold text-lg leading-tight">${opt.en}</span>
+                                    <span class="text-sm text-gray-600">${opt.zh}</span>
+                                </div>
+                            </label>
+                        `;
+                        
+                        if(opt.isText) {
+                            const textVal = AppState.answers[q.id + '_other'] || '';
+                            optHtml += `
+                                <div class="col-span-full mt-2" id="wrapper_${q.id}_other" style="display: ${isChecked ? 'block' : 'none'}">
+                                    <input type="text" id="${q.id}_other" placeholder="Type here..." value="${textVal}" class="w-full mt-2" oninput="saveAnswerText('${q.id}_other', this.value); debounceTranslate(this)">
+                                    <div id="${q.id}_other_trans" class="text-brandPink font-bold mt-1 ml-2 text-sm"></div>
+                                </div>
+                            `;
+                            // Attach event listener to toggle text box
+                            setTimeout(() => {
+                                const checkboxes = document.getElementsByName(q.id);
+                                checkboxes.forEach(cb => {
+                                    cb.addEventListener('change', () => {
+                                        const show = (inputType === 'checkbox' && document.querySelector(`input[name="${q.id}"][value="other"]`).checked) || (inputType === 'radio' && cb.value === 'other');
+                                        const wrapper = document.getElementById(`wrapper_${q.id}_other`);
+                                        if (wrapper) wrapper.style.display = show ? 'block' : 'none';
+                                    });
+                                });
+                            }, 0);
+                        }
+                        
+                        inputWrapper.insertAdjacentHTML('beforeend', optHtml);
+                    });
+                } 
+                else if (q.type === 'text') {
+                    const savedVal = AppState.answers[q.id] || '';
+                    inputWrapper.innerHTML = `
+                        <textarea id="${q.id}" rows="3" placeholder="請用中文輸入... (Type in Chinese or English)" class="w-full" oninput="saveAnswerText('${q.id}', this.value); debounceTranslate(this)"></textarea>
+                        <div id="${q.id}_trans" class="mt-2 text-brandPink font-bold flex items-center gap-2"></div>
+                    `;
+                    // Set value after HTML inserted to avoid xss in html string
+                    setTimeout(() => { 
+                        const textarea = document.getElementById(q.id);
+                        if (textarea) {
+                            textarea.value = savedVal; 
+                            if(savedVal) triggerTranslation(textarea);
+                        }
+                    }, 0);
+                }
+                else if (q.type === 'rewards_picker') {
+                    // Custom Rewards section without redundant individual file loaders
+                    inputWrapper.className = "flex flex-col gap-6";
+                    q.categories.forEach(cat => {
+                        let catHtml = `<div class="bg-blue-50 p-4 rounded-2xl chunky-border border-gray-300">
+                            <h4 class="font-bold text-xl mb-3 border-b-2 border-gray-200 pb-2">${cat.name}</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        `;
+                        
+                        cat.options.forEach(opt => {
+                            const isChecked = checkSavedAnswer(q.id, opt.value, 'checkbox');
+                            const isCustom = opt.isCustom || false;
+                            
+                            catHtml += `
+                                <div class="bg-white p-3 rounded-xl border-2 border-gray-200 flex flex-col gap-3 transition-colors ${isChecked ? 'border-brandYellow bg-yellow-50' : ''}" id="card_${opt.value}">
+                                    <label class="flex items-center gap-3 cursor-pointer p-2">
+                                        <input type="checkbox" name="${q.id}" value="${opt.value}" class="w-6 h-6 rounded accent-brandPink" ${isChecked ? 'checked' : ''} onchange="handleRewardChange('${q.id}', this, '${opt.value}', ${isCustom})">
+                                        <span class="text-3xl">${opt.emoji}</span>
+                                        <div class="flex flex-col">
+                                            <span class="font-bold">${opt.en}</span>
+                                            <span class="text-sm text-gray-500">${opt.zh}</span>
+                                        </div>
+                                        <button type="button" class="ml-auto bg-gray-100 p-2 rounded-full hover:bg-gray-200" onclick="speakText('${opt.en.replace(/'/g, "\\'")}', '${opt.zh}'); event.preventDefault();">🔊</button>
+                                    </label>
+                            `;
+
+                            if (isCustom) {
+                                const textVal = AppState.answers['q_rewards_other_text'] || '';
+                                catHtml += `
+                                    <div class="custom-reward-section pl-10" id="custom_${opt.value}" style="display: ${isChecked ? 'block' : 'none'}">
+                                        <p class="text-xs text-gray-500 mb-2">What kind? / 什麼種類？</p>
+                                        <input type="text" id="q_rewards_other_text" placeholder="請用中文寫下想法... (Type custom reward)" value="${textVal}" class="w-full text-base p-2 border-2 border-brandDark rounded-lg" oninput="saveAnswerText('q_rewards_other_text', this.value); debounceTranslate(this)">
+                                        <div id="q_rewards_other_text_trans" class="mt-2 text-brandPink font-bold text-sm"></div>
+                                    </div>
+                                `;
+                            }
+
+                            catHtml += `</div>`;
+                        });
+                        catHtml += `</div></div>`;
+                        inputWrapper.insertAdjacentHTML('beforeend', catHtml);
+                    });
+
+                    // Add a single specific "Paste image link" input at the very bottom of the entire section (NOW REQUIRED)
+                    const imageLinkVal = AppState.answers['q_rewards_image_link'] || '';
+                    const imageLinkHtml = `
+                        <div class="card bg-yellow-50 border-brandDark p-4 mt-4 h-auto">
+                            <h4 class="font-bold text-xl mb-1 flex flex-col sm:flex-row sm:items-center gap-1">
+                                <span>🔗 Paste the image of the reward you like. Ex. Pokemon stickers</span>
+                                <span class="text-brandPink font-bold text-lg">/ 貼上你喜歡的獎勵圖片網址。例如：寶可夢貼紙</span>
+                                <span class="text-red-500 text-sm align-top font-bold">*Required / 必填</span>
+                            </h4>
+                            <p class="text-xs text-gray-500 mb-3">If you want to show the teacher a picture of your favorite reward, find it on Google or Safari and paste the link below!</p>
+                            <input type="text" id="q_rewards_image_link" required placeholder="https://example.com/image.png" value="${imageLinkVal}" class="w-full" oninput="saveAnswerText('q_rewards_image_link', this.value); validatePage();">
+                        </div>
+                    `;
+                    setTimeout(() => {
+                        inputWrapper.insertAdjacentHTML('beforeend', imageLinkHtml);
+                    }, 0);
+                }
+
+                qCard.appendChild(inputWrapper);
+                container.appendChild(qCard);
+            });
+
+            updateUI();
+            window.scrollTo(0, 0);
+        }
+
+        /* ================= EVENT HANDLERS & HELPERS ================= */
+        function handleRewardChange(qId, checkbox, optValue, isCustom) {
+            saveAnswer(qId, checkbox, 'checkbox');
+            const card = document.getElementById(`card_${optValue}`);
+            
+            if (isCustom) {
+                const customSec = document.getElementById(`custom_${optValue}`);
+                if (checkbox.checked) {
+                    card.classList.add('border-brandYellow', 'bg-yellow-50');
+                    if (customSec) customSec.style.display = 'block';
+                } else {
+                    card.classList.remove('border-brandYellow', 'bg-yellow-50');
+                    if (customSec) customSec.style.display = 'none';
+                }
+            } else {
+                if (checkbox.checked) {
+                    card.classList.add('border-brandYellow', 'bg-yellow-50');
+                } else {
+                    card.classList.remove('border-brandYellow', 'bg-yellow-50');
+                }
+            }
+            validatePage();
+        }
+
+        function saveAnswer(id, element, type) {
+            playUiSound('click');
+            if (type === 'radio') {
+                AppState.answers[id] = element.value;
+            } else if (type === 'checkbox') {
+                const checkboxes = document.querySelectorAll(`input[name="${id}"]:checked`);
+                AppState.answers[id] = Array.from(checkboxes).map(cb => cb.value);
+            }
+            saveProgress();
+            validatePage();
+        }
+
+        function saveAnswerText(id, value) {
+            AppState.answers[id] = value;
+            saveProgress();
+            validatePage();
+        }
+
+        function checkSavedAnswer(id, val, type) {
+            if (!AppState.answers[id]) return false;
+            if (type === 'radio') return AppState.answers[id] === val;
+            if (type === 'checkbox') return AppState.answers[id].includes(val);
+            return false;
+        }
+
+        /* ================= TRANSLATION SYSTEM ================= */
+        let transTimeout;
+        function debounceTranslate(inputEl) {
+            clearTimeout(transTimeout);
+            const val = inputEl.value.trim();
+            const outputId = inputEl.id + '_trans';
+            const outputEl = document.getElementById(outputId);
+            
+            if(!val) {
+                if(outputEl) outputEl.innerHTML = '';
+                return;
+            }
+
+            // Check if input contains Chinese characters
+            const hasChinese = /[\u4e00-\u9fa5]/.test(val);
+            if (!hasChinese) {
+                if(outputEl) outputEl.innerHTML = '<i>(English detected - No translation needed)</i>';
+                return;
+            }
+
+            if(outputEl) outputEl.innerHTML = '<span class="loader"></span> Translating...';
+
+            transTimeout = setTimeout(() => triggerTranslation(inputEl), 800);
+        }
+
+        async function triggerTranslation(inputEl) {
+            const val = inputEl.value.trim();
+            const outputId = inputEl.id + '_trans';
+            const outputEl = document.getElementById(outputId);
+            if(!val || !outputEl) return;
+
+            try {
+                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(val)}&langpair=zh|en`);
+                const data = await res.json();
+                if(data && data.responseData && data.responseData.translatedText) {
+                    outputEl.innerHTML = `🇬🇧 Translated: <strong>${data.responseData.translatedText}</strong>`;
+                    AppState.answers[inputEl.id + '_en_trans'] = data.responseData.translatedText;
+                } else {
+                    outputEl.innerHTML = `⚠️ Translation API limit reached.`;
+                }
+            } catch (err) {
+                console.error("Translation Error", err);
+                outputEl.innerHTML = `⚠️ Translation unavailable right now.`;
+            }
+        }
+
+        /* ================= AUDIO SYSTEM ================= */
+        function toggleMute() {
+            AppState.isMuted = !AppState.isMuted;
+            const btn = document.getElementById('btn-sound');
+            if(AppState.isMuted) {
+                window.speechSynthesis.cancel();
+                btn.innerHTML = `🔇 <span class="hidden sm:inline text-sm font-bold text-gray-500">Muted</span>`;
+                btn.classList.add('opacity-75');
+            } else {
+                btn.innerHTML = `🔊 <span class="hidden sm:inline text-sm font-bold">Sound ON</span>`;
+                btn.classList.remove('opacity-75');
+                playUiSound('click');
+            }
+        }
+
+        function changeAudioMode(mode) {
+            AppState.audioMode = mode;
+            playUiSound('click');
+        }
+
+        function speakText(en, zh) {
+            if (AppState.isMuted) return;
+            window.speechSynthesis.cancel(); // stop current
+
+            const synth = window.speechSynthesis;
+            const voices = synth.getVoices();
+            
+            // Find appropriate voices
+            const enVoice = voices.find(v => v.lang.includes('en-US') && v.name.includes('Google')) || voices.find(v => v.lang.includes('en-US')) || voices[0];
+            const zhVoice = voices.find(v => v.lang.includes('zh-TW')) || voices.find(v => v.lang.includes('zh')) || voices[0];
+
+            if (AppState.audioMode === 'both' || AppState.audioMode === 'en') {
+                const utterEn = new SpeechSynthesisUtterance(en);
+                utterEn.voice = enVoice;
+                utterEn.rate = 0.9;
+                
+                if (AppState.audioMode === 'both') {
+                    utterEn.onend = () => {
+                        const utterZh = new SpeechSynthesisUtterance(zh);
+                        utterZh.voice = zhVoice;
+                        utterZh.rate = 1.0;
+                        synth.speak(utterZh);
+                    };
+                }
+                synth.speak(utterEn);
+            } else if (AppState.audioMode === 'zh') {
+                const utterZh = new SpeechSynthesisUtterance(zh);
+                utterZh.voice = zhVoice;
+                utterZh.rate = 1.0;
+                synth.speak(utterZh);
+            }
+        }
+
+        function playUiSound(type) {
+            if (AppState.isMuted) return;
+            
+            if(!audioContext) {
+                try { audioContext = new AudioCtx(); } catch(e) { return; }
+            }
+            if(audioContext.state === 'suspended') audioContext.resume();
+
+            const osc = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioContext.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(800, audioContext.currentTime + 0.1);
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                osc.start(); osc.stop(audioContext.currentTime + 0.1);
+            } else if (type === 'success') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                osc.frequency.setValueAtTime(1046.50, audioContext.currentTime + 0.3); // C6
+                
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.2, audioContext.currentTime + 0.05);
+                gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.6);
+                
+                osc.start(); osc.stop(audioContext.currentTime + 0.6);
+            }
+        }
+
+        /* ================= PAGINATION & VALIDATION ================= */
+        function updateUI() {
+            const total = SurveyPages.length;
+            const current = AppState.currentPage;
+            
+            // Progress bar
+            const progress = ((current) / total) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-text').innerText = `Step ${current + 1} of ${total}`;
+
+            // Buttons
+            document.getElementById('btn-prev').style.display = current > 0 ? 'inline-block' : 'none';
+            
+            if (current === total - 1) {
+                document.getElementById('btn-next').style.display = 'none';
+                document.getElementById('btn-submit').style.display = 'inline-block';
+            } else {
+                document.getElementById('btn-next').style.display = 'inline-block';
+                document.getElementById('btn-submit').style.display = 'none';
+            }
+            
+            validatePage();
+        }
+
+        function validatePage() {
+            const pageData = SurveyPages[AppState.currentPage];
+            let isValid = true;
+
+            for (const q of pageData.questions) {
+                if (q.required) {
+                    const ans = AppState.answers[q.id];
+                    
+                    // General empty check
+                    if (!ans || (Array.isArray(ans) && ans.length === 0)) {
+                        isValid = false;
+                        break;
+                    }
+                    
+                    // Specific text validation
+                    if (q.type === 'text') {
+                        if (typeof ans !== 'string' || ans.trim() === '') {
+                            isValid = false;
+                            break;
+                        }
+                    }
+
+                    // Checkbox "other" with text input validation
+                    if (q.type === 'checkbox') {
+                        if (ans.includes('other')) {
+                            const otherVal = AppState.answers[q.id + '_other'];
+                            if (!otherVal || otherVal.trim() === '') {
+                                isValid = false;
+                                break;
+                            }
+                        }
+                    }
+
+                    // Rewards picker specific validation
+                    if (q.type === 'rewards_picker') {
+                        const imageLink = AppState.answers['q_rewards_image_link'];
+                        const urlRegex = /^(https?:\/\/)/; // Simple valid URL check
+                        if (!imageLink || !urlRegex.test(imageLink.trim())) {
+                            isValid = false;
+                            break;
+                        }
+
+                        if (ans.includes('other_reward')) {
+                            const otherText = AppState.answers['q_rewards_other_text'];
+                            if (!otherText || otherText.trim() === '') {
+                                isValid = false;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            const nextBtn = document.getElementById('btn-next');
+            const submitBtn = document.getElementById('btn-submit');
+            const errBox = document.getElementById('error-message-box');
+            
+            if (isValid) {
+                nextBtn.removeAttribute('disabled');
+                submitBtn.removeAttribute('disabled');
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                if (errBox) errBox.classList.add('hidden');
+            } else {
+                nextBtn.setAttribute('disabled', 'true');
+                submitBtn.setAttribute('disabled', 'true');
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+            return isValid;
+        }
+
+        function nextPage() {
+            // Safety Check
+            const isPageValid = validatePage();
+            if (!isPageValid) {
+                showPageError("⚠️ Oops! Please answer everything on this page first! 有題目還沒寫完喔！");
+                return;
+            }
+
+            if (AppState.currentPage < SurveyPages.length - 1) {
+                playUiSound('click');
+                renderPage(AppState.currentPage + 1);
+            }
+        }
+
+        function prevPage() {
+            if (AppState.currentPage > 0) {
+                playUiSound('click');
+                renderPage(AppState.currentPage - 1);
+            }
+        }
+
+        function showPageError(message) {
+            const errBox = document.getElementById('error-message-box');
+            const errText = document.getElementById('error-message-text');
+            if (errBox && errText) {
+                errText.innerText = message;
+                errBox.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        /* ================= SUBMISSION ================= */
+        async function submitSurvey() {
+            // Safety Check
+            const isPageValid = validatePage();
+            if (!isPageValid) {
+                showPageError("⚠️ Oops! Please answer everything on this page first! 有題目還沒寫完喔！");
+                return;
+            }
+
+            const submitBtn = document.getElementById('btn-submit');
+            const prevBtn = document.getElementById('btn-prev');
+            
+            // Set loading state
+            submitBtn.setAttribute('disabled', 'true');
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            submitBtn.innerHTML = `<span class="loader"></span> Saving Answers...`;
+            if (prevBtn) prevBtn.style.display = 'none';
+
+            // Clean data payload for easy processing in Google Sheets
+            const payload = {
+                school: AppState.user.school,
+                class: AppState.user.class,
+                number: AppState.user.number,
+                nameZh: AppState.user.nameZh,
+                nameEn: AppState.user.nameEn,
+                answers: AppState.answers
+            };
+
+            // If the script URL isn't set, fallback to complete offline flow immediately
+            if (!GOOGLE_SCRIPT_URL) {
+                console.log("No URL provided, running demo/offline flow:", payload);
+                onSubmissionSuccess();
+                return;
+            }
+
+            try {
+                // Using postData as text/plain avoids browser preflight CORS (OPTIONS) limitations with Apps Script
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Permits writing even if CORS isn't fully headers-configured
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                onSubmissionSuccess();
+            } catch (err) {
+                console.error("Submission Error:", err);
+                showPageError("⚠️ Oh no! Connection issue. Please ask the teacher for help! 傳送失敗，請找英文老師幫忙！");
+                
+                // Re-enable submit button
+                submitBtn.removeAttribute('disabled');
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                submitBtn.innerHTML = `Submit 🎉 <br><span class="text-sm">交卷</span>`;
+                if (prevBtn) prevBtn.style.display = 'inline-block';
+            }
+        }
+
+        function onSubmissionSuccess() {
+            playUiSound('success');
+            
+            // Show Confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#FF9EBB', '#FFD166', '#4ECDC4', '#A8E6CF']
+            });
+
+            // Switch to Success screen
+            document.getElementById('screen-survey').classList.remove('active');
+            document.getElementById('screen-success').classList.add('active');
+            
+            document.getElementById('success-student-info').innerText = 
+                `${AppState.user.school} - ${AppState.user.class} No.${AppState.user.number}\n${AppState.user.nameZh} (${AppState.user.nameEn})`;
+                
+            // Clear local storage
+            localStorage.removeItem('surveyProgress');
+        }
+
+        /* ================= UTILS ================= */
+        function toggleFullScreen() {
+            playUiSound('click');
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message} (${err.name})`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function saveProgress() {
+            localStorage.setItem('surveyProgress', JSON.stringify({
+                user: AppState.user,
+                answers: AppState.answers
+            }));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('surveyProgress');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    if (data.user && data.user.nameZh) {
+                        AppState.user = data.user;
+                        AppState.answers = data.answers || {};
+                        
+                        // Populate login form
+                        document.getElementById('input-school').value = AppState.user.school || '';
+                        document.getElementById('input-class').value = AppState.user.class || '';
+                        document.getElementById('input-number').value = AppState.user.number || '';
+                        document.getElementById('input-name-zh').value = AppState.user.nameZh || '';
+                        document.getElementById('input-name-en').value = AppState.user.nameEn || '';
+                    }
+                } catch(e) { console.error("Error loading saved data", e); }
+            }
+        }
+    </script>
+</body>
+</html>
